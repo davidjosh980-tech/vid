@@ -1,0 +1,39 @@
+    <form action="/posts" method="post" enctype="multipart/form-data" class="pt-24 px-12 mr-64">
+        <div class="flex items-center gap-3 mb-7">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <i data-lucide="package-plus" class="fa-solid fa-book-open"></i>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg">UPLOAD DATA</h3>
+                <p class="text-sm text-slate-500">Enter the details of the information.</p>
+            </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-semibold mb-2">Message title</label>
+                <textarea id="content" name="content" placeholder="Title"
+                    class="w-full border border-slate-200 rounded-xl p-3.5 outline-none focus:border-emerald-600"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-sm font-semibold mb-2">Source</label>
+                <input id="qty" name="media" type="file"
+                    placeholder="Message Source"
+                    class="w-full border border-slate-200 rounded-xl p-3.5 outline-none focus:border-emerald-600">
+            </div>
+        </div>
+
+        <div id="profitPreview" class="hidden bg-emerald-50 rounded-xl p-4 mt-6">
+            <p class="text-sm text-emerald-700">Estimated profit per unit</p>
+            <p id="profit" class="text-xl font-bold text-emerald-800 mt-1"></p>
+        </div>
+
+        <p id="message" class="text-sm mt-5" role="status"></p>
+        <div class="flex flex-col sm:flex-row gap-3 mt-6">
+            <button type="submit"
+                class="bg-emerald-700 text-white rounded-xl px-6 py-3.5 font-semibold hover:bg-emerald-800">Save
+                </button>
+            <a href="/"
+                class="text-center border border-slate-200 rounded-xl px-6 py-3.5 font-semibold hover:bg-slate-50">Cancel</a>
+        </div>
+    </form>

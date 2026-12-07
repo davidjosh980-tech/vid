@@ -1,0 +1,146 @@
+<main class="flex">
+    <div class="min-h-screen lg:grid flex-1">
+        <aside class="fixed inset-0 w-64 flex-col border-r border-slate-200 bg-white p-6 lg:flex">
+            <a class="mb-10 flex items-center gap-3 text-2xl font-black" href="#">
+                <span class="grid h-10 w-10 place-items-center rounded-2xl bg-indigo-600 text-white">o</span>
+                orbit
+            </a>
+            <div class="flex flex-col items-center">
+                <div class="bg-black text-white py-8 px-6 rounded-full my-6">
+                    <i class="fa-solid fa-user fa-6x"></i>
+                </div>
+                <p class="text-2xl font-bold text-blue-700">pro_GRAMMAR</p>
+                <p class="text-sm text-gray-300">Bring deals come i active die</p>
+                <div class="flex items-center gap-6 my-6">
+                    <div class="flex flex-col items-center">
+                        <p class="text-2xl font-bold text-black">70K</p>
+                        <p class="text-sm text-blue-700">Likes</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <p class="text-2xl font-bold text-black">15K</p>
+                        <p class="text-sm text-blue-700">Followers</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <p class="text-2xl font-bold text-black">600</p>
+                        <p class="text-sm text-blue-700">Following</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <main class="min-w-0 ml-64">
+            <header
+                class="flex bg-gray-300 sticky top-0 left-64 z-50 items-center justify-between border-b border-slate-200 px-5 py-4 sm:px-8">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Explore & create</p>
+                    <h1 class="text-2xl font-black tracking-tight">Videos</h1>
+                </div>
+                <div class="inline-flex w-fit rounded-2xl bg-slate-200/70 p-1">
+                    <button id="socialBtn" onclick="setMode('social')"
+                        class="rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-indigo-700 shadow-sm">Others</button>
+                    <a href="/posts" id="studyBtn" onclick="setMode('study')"
+                        class="rounded-xl px-5 py-2.5 text-sm font-bold text-slate-500">My posts</a>
+                </div>
+            </header>
+            <section class="py-6 sm:px-8 z-10">
+                <div id="videoGrid" class="flex flex-col gap-5 overflow-y-scroll px-8 py-8">
+                    <div class="flex flex-col">
+                        <div class="flex items-center justify-between w-[80%]">
+                            <p class="font-bold text-2xl">the_bigsol</p>
+                            <div class="flex items-center gap-4">
+                                <div class="flex flex-col items-center">
+                                    <i class="fa-regular fa-heart fa-2x"></i> 600
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <i class="fa-solid fa-share-nodes fa-2x"></i>25
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <i class="fa-regular fa-message fa-2x"></i>54
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <i class="fa-regular fa-thumbs-up fa-2x"></i>36
+                                </div>
+                            </div>
+                        </div>
+                        <img class="aspect-3/2 object-cover w-[80%]" src="/media/h3.jpg" alt="">
+                    </div>
+                    <hr>
+                    <div class="flex flex-col">
+                        <div class="flex items-center justify-between w-[80%]">
+                            <p class="font-bold text-2xl">the_bigsol</p>
+                            <div class="flex items-center gap-4">
+                                <div class="flex flex-col items-center">
+                                    <i class="fa-regular fa-heart fa-2x"></i> 600
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <i class="fa-solid fa-share-nodes fa-2x"></i>25
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <i class="fa-regular fa-message fa-2x"></i>54
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <i class="fa-regular fa-thumbs-up fa-2x"></i>36
+                                </div>
+                            </div>
+                        </div>
+                        <img class="aspect-3/2 object-cover w-[80%]" src="/media/h2.jpg" alt="">
+                    </div>
+                    <div>
+                        <hr>
+                        <% posts.forEach(p=> { %>
+                            <div class="flex flex-col">
+                                <div class="flex items-center justify-between w-[80%]">
+                                    <p class="font-bold text-2xl">the_bigsol</p>
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <i class="fa-regular fa-heart fa-2x"></i> 600
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <i class="fa-solid fa-share-nodes fa-2x"></i>25
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <i class="fa-regular fa-message fa-2x"></i>54
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <i class="fa-regular fa-thumbs-up fa-2x"></i>36
+                                        </div>
+                                    </div>
+                                </div>
+                                <%= p.content %>
+                                <% if (p.url) { %>
+                                    <img class="aspect-3/2 object-cover w-[80%]" src="<%= p.url %>" alt="">
+                                <% } %>
+                            </div>
+                        <% }) %>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <aside>
+        <div class="mb-6 flex flex-col items-start flex-wrap bg-gray-300 gap-2 sticky top-20 py-4 left-68 z-50">
+            <button
+                class="rounded-tl-2xl rounded-bl-2xl w-56 bg-linear-to-r from-black via-gray-400 to-white px-4 py-2 text-xl font-bold text-white">For
+                you</button>
+            <button
+                class="rounded-tl-2xl rounded-bl-2xl w-56 border border-slate-200 bg-white hover:bg-linear-to-r from-black via-gray-400 to-white px-4 py-2 text-xl font-semibold text-slate-500">Following</button>
+            <button
+                class="rounded-tl-2xl rounded-bl-2xl w-56 border border-slate-200 bg-white hover:bg-linear-to-r from-black via-gray-400 to-white px-4 py-2 text-xl font-semibold text-slate-500">Trending</button>
+            <button
+                class="rounded-tl-2xl rounded-bl-2xl w-56 border border-slate-200 bg-white hover:bg-linear-to-r from-black via-gray-400 to-white px-4 py-2 text-xl font-semibold text-slate-500">Recently
+                posted</button>
+        </div>
+    </aside>
+    <script>
+        const data = {
+            social: [
+                { title: 'A little weekend reset 🌿', user: 'Amara Okafor', tag: 'Lifestyle', views: '12.4k views', time: '2 hours ago', initial: 'AO', color: 'from-orange-300 via-rose-300 to-fuchsia-400', symbol: '☀', likes: '1.2k', comments: '84' },
+                { title: 'When the group chat gets chaotic 😂', user: 'Chidera N.', tag: 'Comedy', views: '8.9k views', time: '5 hours ago', initial: 'CN', color: 'from-violet-400 via-indigo-400 to-sky-300', symbol: '✦', likes: '946', comments: '61' },
+                { title: 'Quick street-food tour', user: 'Tobi Creates', tag: 'Food', views: '6.1k views', time: 'Yesterday', initial: 'TC', color: 'from-amber-300 via-orange-400 to-red-400', symbol: '♨', likes: '720', comments: '39' }],
+            study: [
+                { title: 'Understanding database normalization', user: 'Joshua David', tag: 'Computer Science', views: '3.2k views', time: '1 hour ago', initial: 'JD', color: 'from-indigo-500 via-blue-500 to-cyan-400', symbol: '⌘', likes: '482', comments: '56' },
+                { title: 'Differentiation explained in 5 minutes', user: 'Study with Ada', tag: 'Mathematics', views: '2.7k views', time: '4 hours ago', initial: 'SA', color: 'from-emerald-400 via-teal-500 to-cyan-500', symbol: '∫', likes: '391', comments: '42' },
+                { title: 'How to structure a software project', user: 'DevClass', tag: 'Software Engineering', views: '1.9k views', time: 'Yesterday', initial: 'DC', color: 'from-fuchsia-400 via-purple-500 to-indigo-500', symbol: '⌘', likes: '310', comments: '28' }]
+        };
+
+    </script>
+</main>

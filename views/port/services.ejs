@@ -1,0 +1,96 @@
+<%- include('../partials/nav') %>
+    <main class="flex-1 lg:mr-64 p-6 lg:p-20">
+        <header class="mb-8">
+            <p class="text-blue-600 text-sm font-bold">YOUR FUTURE STARTS HERE</p>
+            <h1 class="text-3xl font-extrabold mt-2">Admission Information</h1>
+            <p class="text-slate-500 mt-2">Find universities, courses and admission requirements.</p>
+        </header>
+
+        <section class="relative overflow-hidden bg-[#10172A] rounded-3xl p-8 lg:p-12 text-white">
+            <div class="relative z-10 max-w-xl">
+                <i data-lucide="graduation-cap" class="w-12 h-12 text-blue-400"></i>
+
+                <h2 class="text-3xl lg:text-4xl font-extrabold mt-6">
+                    Your dream university is waiting.
+                </h2>
+
+                <p class="text-slate-300 mt-4 leading-7">
+                    Explore admission requirements and discover institutions that match your ambitions.
+                </p>
+
+                <button class="text-white bg-blue-600 rounded-xl py-4 text-center font-bold text-lg px-auto w-80">
+                    I'm New to JAMB
+                </button>
+            </div>
+            <i data-lucide="graduation-cap" class="absolute -right-8 -bottom-10 w-72 h-72 text-white/5"></i>
+        </section>
+
+        <section class="mt-10 flex flex-col gap-8">
+            <h2 class="font-bold text-xl">Latest Admission Updates</h2>
+
+            <div class="bg-blue-50 border border-blue-100 rounded-2xl p-6 flex gap-5">
+                <div class="bg-blue-600 text-white p-3 rounded-xl h-fit">
+                    <i data-lucide="bell"></i>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-xl text-blue-600">Release of Supplementary Admission Forms.</h3>
+                    <p class="text-slate-600 text-xs mt-2 leading-6">
+                        JAMB HAS OFFICIALLY ANNOUNCED THE RELEASE OF THE 2026/2027 FUTO SUPPLEMENTARY ADMISSION FORMS
+                        AND WILL BE OFFICAILLY CLOSING SALE FROM THE 26th OF JULY 2026.
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <a href="https://www.jamb.gov.ng/" target="_blank" rel="noopener noreferrer"
+                            class="inline-block text-blue-600 font-semibold text-sm mt-3">
+                            Visit official JAMB website →
+                        </a>
+                        <p>15th June, 2026</p>
+                    </div>
+                </div>
+            </div>
+
+            <% info.forEach(i=> { %>
+                <div class="bg-blue-50 border border-blue-100 rounded-2xl p-6 flex gap-5">
+                    <div class="bg-blue-600 text-white p-3 rounded-xl h-fit">
+                        <i data-lucide="bell"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-xl text-blue-600"><%= i.title %></h3>
+                        <p class="text-slate-600 text-xs mt-2 leading-6">
+                            <%= i.message %>
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <a href="https://www.jamb.gov.ng/" target="_blank" rel="noopener noreferrer"
+                                class="inline-block text-blue-600 font-semibold text-sm mt-3">
+                                <%= i.source %> →
+                            </a>
+                            <p><%= i.created_at %></p>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+
+                    <div class="bg-blue-50 border border-blue-100 rounded-2xl p-6 flex gap-5">
+                        <div class="bg-blue-600 text-white p-3 rounded-xl h-fit">
+                            <i data-lucide="bell"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-xl text-blue-600">Release of Supplementary Admission Forms.</h3>
+                            <p class="text-slate-600 text-xs mt-2 leading-6">
+                                JAMB HAS OFFICIALLY ANNOUNCED THE RELEASE OF THE 2026/2027 FUTO SUPPLEMENTARY ADMISSION
+                                FORMS
+                                AND WILL BE OFFICAILLY CLOSING SALE FROM THE 26th OF JULY 2026.
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <a href="https://www.jamb.gov.ng/" target="_blank" rel="noopener noreferrer"
+                                    class="inline-block text-blue-600 font-semibold text-sm mt-3">
+                                    Visit official JAMB website →
+                                </a>
+                                <p>15th June, 2026</p>
+                            </div>
+                        </div>
+                    </div>
+        </section>
+    </main>
